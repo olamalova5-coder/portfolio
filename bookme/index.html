@@ -253,6 +253,9 @@ const fills = [...bars.querySelectorAll("i")], tabs = [...bars.querySelectorAll(
 let k = 1, run = 0, fast = false, cx = 300, cy = 700, visible = false;
 const fit = () => { k = demo.clientWidth / 390; fr.style.transform = `scale(${k})`; place(cx, cy, 0); };
 addEventListener("resize", fit);
+fit(); new ResizeObserver(fit).observe(demo);
+/* Hide the demo until its page has loaded and been scaled, so it never flashes at full size */
+fr.style.opacity = 0; fr.style.transition = "opacity .4s"; fr.addEventListener("load", () => { fit(); requestAnimationFrame(() => { fr.style.opacity = 1; }); });
 const sleep = (ms) => new Promise((r) => setTimeout(r, fast ? 0 : ms));
 const W = () => fr.contentWindow, D = () => fr.contentDocument;
 async function gate(id) { if (id !== run) throw 0; while (!visible) { await new Promise((r) => setTimeout(r, 300)); if (id !== run) throw 0; } }
