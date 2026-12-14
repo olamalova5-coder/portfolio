@@ -261,11 +261,11 @@ fit(); new ResizeObserver(fit).observe(demo);
 const ready = () => { try { return fr.contentDocument && fr.contentDocument.readyState === "complete" && fr.contentWindow.location.href.includes("steps"); } catch (e) { return false; } };
 /* Inside the mockup there is no real notch or home bar: iOS Safari still hands the iframe the phone's safe-area insets (extra space under the tabs), and squeezes percentage-wide theme tiles, so pin both */
 const DEMO_FIX = `html body .msheet, html body.m-ed .msheet, html body:not(.m-st) .msheet { padding-bottom: 16px !important; }
-html body .cta { padding-bottom: 12px !important; }
-html body.m-ed .msheet .grp-b .opt .tile, html body.m-ed .msheet .grp-b .opt[aria-pressed="true"] .tile { display: flex !important; align-items: center; justify-content: center; width: 100% !important; box-sizing: border-box; }
-html body.m-ed .msheet .grp-b .opt .tile > * { flex: none; }
-html body.m-ed .msheet .t-theme .tile { display: block !important; }`;
-const fixDemo = () => { try { const d = fr.contentDocument; if (d && d.head && !d.getElementById("demo-fix")) { const st = d.createElement("style"); st.id = "demo-fix"; st.textContent = DEMO_FIX; d.head.appendChild(st); } } catch (e) {} };
+html body .cta { padding-bottom: 12px !important; }`;
+/* Safari shrink-wraps whatever sits inside a <button>, so the tiles' width: 100% collapses to their content: give each tile its button's width in pixels */
+const sizeTiles = () => { try { const d = fr.contentDocument; if (!d) return; d.querySelectorAll(".msheet .opt > .tile").forEach((t) => { const b = t.parentElement, cs = d.defaultView.getComputedStyle(b); const w = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (w > 0 && t.dataset.w != w) { t.style.setProperty("width", w + "px", "important"); t.style.setProperty("min-width", w + "px", "important"); t.dataset.w = w; } }); } catch (e) {} };
+setInterval(sizeTiles, 250);
+const fixDemo = () => { try { const d = fr.contentDocument; if (d && d.head && !d.getElementById("demo-fix")) { const st = d.createElement("style"); st.id = "demo-fix"; st.textContent = DEMO_FIX; d.head.appendChild(st); } } catch (e) {} sizeTiles(); };
 const showDemo = () => { fixDemo(); fit(); requestAnimationFrame(() => { fr.style.opacity = 1; }); };
 fr.style.opacity = 0; fr.style.transition = "opacity .4s"; fr.addEventListener("load", showDemo); if (ready()) showDemo(); setTimeout(showDemo, 4000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, fast ? 0 : ms));
