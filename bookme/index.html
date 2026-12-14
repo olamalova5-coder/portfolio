@@ -259,7 +259,15 @@ addEventListener("resize", fit);
 fit(); new ResizeObserver(fit).observe(demo);
 /* Hide the demo until its page has loaded and been scaled, so it never flashes at full size */
 const ready = () => { try { return fr.contentDocument && fr.contentDocument.readyState === "complete" && fr.contentWindow.location.href.includes("steps"); } catch (e) { return false; } };
-const showDemo = () => { fit(); requestAnimationFrame(() => { fr.style.opacity = 1; }); };
+/* Inside the mockup there is no real notch or home bar: iOS Safari still hands the iframe the phone's safe-area insets (extra space under the tabs), and squeezes percentage-wide theme tiles, so pin both */
+const DEMO_FIX = `body .msheet, body.m-ed .msheet, body:not(.m-st) .msheet { padding-bottom: 16px !important; }
+body .cta { padding-bottom: 12px !important; }
+body.m-ed .msheet .grp-b .opt { width: 88px !important; min-width: 88px; box-sizing: border-box; }
+body.m-ed .msheet .grp-b .opt .tile, body.m-ed .msheet .grp-b .opt[aria-pressed="true"] .tile { width: 80px !important; min-width: 80px; height: 76px !important; }
+body.m-ed .msheet .t-theme .tile { display: block !important; }
+body.m-ed .msheet .t-theme .tile .tc { left: 0; top: 0; width: 80px; height: 76px; }`;
+const fixDemo = () => { try { const d = fr.contentDocument; if (d && d.head && !d.getElementById("demo-fix")) { const st = d.createElement("style"); st.id = "demo-fix"; st.textContent = DEMO_FIX; d.head.appendChild(st); } } catch (e) {} };
+const showDemo = () => { fixDemo(); fit(); requestAnimationFrame(() => { fr.style.opacity = 1; }); };
 fr.style.opacity = 0; fr.style.transition = "opacity .4s"; fr.addEventListener("load", showDemo); if (ready()) showDemo(); setTimeout(showDemo, 4000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, fast ? 0 : ms));
 const W = () => fr.contentWindow, D = () => fr.contentDocument;
