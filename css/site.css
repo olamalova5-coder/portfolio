@@ -235,3 +235,7 @@ html { scroll-behavior: smooth; }
   .photo:nth-child(1), .photo:nth-child(1):hover { z-index: 4; } .photo:nth-child(2), .photo:nth-child(2):hover { z-index: 3; }
   .photo:nth-child(3), .photo:nth-child(3):hover { z-index: 2; } .photo:nth-child(4), .photo:nth-child(4):hover { z-index: 1; }
 }
+
+/* More air between case cards so each caption clearly belongs to its cover */
+.grid { row-gap: 56px; column-gap: 24px; }
+@media (max-width: 760px) { .grid { row-gap: 48px; } }
