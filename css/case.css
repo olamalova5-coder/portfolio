@@ -359,3 +359,7 @@
   .mi { grid-template-columns: 1fr; }
   .mi figure, .mi .panel { min-width: 0; }
 }
+
+/* Demo phone: iOS Safari stretches iframes to their content and lets touches through; pin the size and cover it so it is only an animation */
+.device .screen iframe { min-width: 390px; max-width: 390px; min-height: 844px; max-height: 844px; touch-action: none; }
+.device .screen::after { content: ""; position: absolute; inset: 0; z-index: 1; }
