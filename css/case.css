@@ -343,3 +343,10 @@
 .vs-gp { padding: 40px 40px 0; overflow: hidden; }
 .vs-cut { display: block; width: 100%; height: auto; border-radius: 12px 12px 0 0; }
 @media (max-width: 760px) { .vs-gp { padding: 24px 24px 0; } }
+
+/* Back to home */
+.case-head { padding-top: 112px; }
+.back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--gray); color: var(--ink); font-size: 15px; line-height: 1; text-decoration: none; transition: background .2s var(--ease); }
+.back svg { width: 14px; height: 14px; fill: currentColor; }
+.back:hover { background: var(--line); }
+@media (max-width: 760px) { .case-head { padding-top: 48px; } .back { margin-bottom: 24px; } }
