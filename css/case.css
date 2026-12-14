@@ -350,3 +350,11 @@
 .back svg { width: 14px; height: 14px; fill: currentColor; }
 .back:hover { background: var(--line); }
 @media (max-width: 760px) { .case-head { padding-top: 48px; } .back { margin-bottom: 24px; } }
+
+/* Mobile: handwritten hero notes hidden, image grids never wider than the screen */
+@media (max-width: 760px) {
+  .case-hero .hero-note { display: none; }
+  html, body { overflow-x: clip; }
+  .mi { grid-template-columns: 1fr; }
+  .mi figure, .mi .panel { min-width: 0; }
+}
