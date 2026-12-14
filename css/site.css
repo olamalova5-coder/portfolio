@@ -219,14 +219,10 @@ html { scroll-behavior: smooth; }
   .photo:nth-child(3):hover { z-index: 3; } .photo:nth-child(4):hover { z-index: 4; }
 }
 
-/* Mobile fixes: photos as a 2x2 grid so no caption is cut, note fits the screen, no sideways scroll */
+/* Mobile fixes: captions tilt with their photo (a second rotation smeared the text), note fits the screen, no sideways page scroll */
 @media (max-width: 760px) {
   html, body { overflow-x: clip; }
-  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 52px 16px; margin: 56px 0 0; padding: 40px 4px 8px; overflow: visible; scroll-snap-type: none; }
-  .photo, .photo:nth-child(n) { width: auto; flex: none; margin: 0; display: block; }
-  .photo + .photo { margin-left: 0; }
-  .photo:nth-child(even) { margin-top: 0; }
-  .cap { left: 8px; max-width: calc(100% - 8px); }
+  .cap, .photo:hover .cap { transform: none; }
   .has-note .note { font-size: 19px; bottom: -36px; }
   .has-note { margin-bottom: 48px; }
 }
