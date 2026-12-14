@@ -62,7 +62,7 @@
     </div>
 
     <div class="panel phone-panel">
-      <div class="device"><div class="screen" data-demo><iframe src="live/customizer/steps.html" title="The real customizer, playing a demo: About, Layout, Themes, Customize" tabindex="-1" loading="lazy"></iframe><svg class="tap-cur" viewBox="0 0 19 23" aria-hidden="true"><path d="M3 2v17l4.5-4.5 3 6.5 2.6-1.2-3-6.3H16z"/></svg></div><span class="island" aria-hidden="true"></span></div>
+      <div class="device"><div class="screen" data-demo><iframe src="live/customizer/steps.html" title="The real customizer, playing a demo: About, Layout, Themes, Customize" tabindex="-1"></iframe><svg class="tap-cur" viewBox="0 0 19 23" aria-hidden="true"><path d="M3 2v17l4.5-4.5 3 6.5 2.6-1.2-3-6.3H16z"/></svg></div><span class="island" aria-hidden="true"></span></div>
       <div class="stories" data-stories role="tablist" aria-label="Customizer steps"></div>
       <p class="story-cap" data-story-cap></p>
     </div>
@@ -257,7 +257,9 @@ const fit = () => { k = demo.clientWidth / 390; fr.style.transform = `scale(${k}
 addEventListener("resize", fit);
 fit(); new ResizeObserver(fit).observe(demo);
 /* Hide the demo until its page has loaded and been scaled, so it never flashes at full size */
-fr.style.opacity = 0; fr.style.transition = "opacity .4s"; fr.addEventListener("load", () => { fit(); requestAnimationFrame(() => { fr.style.opacity = 1; }); });
+const ready = () => { try { return fr.contentDocument && fr.contentDocument.readyState === "complete" && fr.contentWindow.location.href.includes("steps"); } catch (e) { return false; } };
+const showDemo = () => { fit(); requestAnimationFrame(() => { fr.style.opacity = 1; }); };
+fr.style.opacity = 0; fr.style.transition = "opacity .4s"; fr.addEventListener("load", showDemo); if (ready()) showDemo(); setTimeout(showDemo, 4000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, fast ? 0 : ms));
 const W = () => fr.contentWindow, D = () => fr.contentDocument;
 async function gate(id) { if (id !== run) throw 0; while (!visible) { await new Promise((r) => setTimeout(r, 300)); if (id !== run) throw 0; } }
@@ -335,7 +337,7 @@ async function play(from) {
 }
 tabs.forEach((b, i) => b.addEventListener("click", () => play(i)));
 show(0, 0);
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !run) fr.contentDocument && fr.contentDocument.readyState === "complete" ? play(0) : fr.addEventListener("load", () => { if (!run) play(0); }, { once: true }); }, { threshold: .3 }).observe(demo);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !run) ready() ? play(0) : fr.addEventListener("load", () => { if (!run) play(0); }, { once: true }); }, { threshold: .3 }).observe(demo);
 </script>
 <script>document.querySelectorAll("video[data-rate]").forEach(v=>{const r=+v.dataset.rate;v.defaultPlaybackRate=r;v.playbackRate=r;v.addEventListener("play",()=>v.playbackRate=r)});</script>
 </body>
