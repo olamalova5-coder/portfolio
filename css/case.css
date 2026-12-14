@@ -351,9 +351,10 @@
 .back:hover { background: var(--line); }
 @media (max-width: 760px) { .case-head { padding-top: 48px; } .back { margin-bottom: 24px; } }
 
-/* Mobile: handwritten hero notes hidden, image grids never wider than the screen */
+/* Mobile: handwritten hero notes sit neatly above the image, image grids never wider than the screen */
 @media (max-width: 760px) {
-  .case-hero .hero-note { display: none; }
+  .case-hero { margin-top: 72px; }
+  .case-hero .hero-note, .case-hero .hero-note.low { display: block; top: -40px; bottom: auto; left: 2px; right: auto; font-size: 26px; transform: rotate(-3deg); }
   html, body { overflow-x: clip; }
   .mi { grid-template-columns: 1fr; }
   .mi figure, .mi .panel { min-width: 0; }
