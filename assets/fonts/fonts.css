@@ -1,0 +1,5 @@
+/* Switzer by Indian Type Foundry, from Fontshare (free for commercial use), self-hosted */
+@font-face { font-family: 'Switzer'; font-style: normal; font-weight: 400; src: url(switzer-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Switzer'; font-style: normal; font-weight: 500; src: url(switzer-500-normal.woff2) format('woff2'); font-display: swap; }
+/* Kamaline Handbrush by Afkari Studio: handwriting, only for the signature and notes. Check the licence before publishing */
+@font-face { font-family: 'Kamaline'; font-style: normal; font-weight: 400; src: url(kamaline-handbrush.ttf) format('truetype'); font-display: swap; }

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact: Olha Malova</title>
+<meta name="description" content="Get in touch with Olha Malova, product designer based in Riga.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/case.css?v=43">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="index.html">Olha Malova</a>
+    <nav>
+      <a href="https://olhacv.figma.site/" target="_blank" rel="noopener">Read CV</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case contact">
+    <div class="case-head fade">
+      <h1>Contact<span>Pick your channel.</span></h1>
+    </div>
+
+    <div class="c-grid fade" style="--d:.1s">
+      <span class="c-note hand" aria-hidden="true">just say hi!</span>
+      <button class="dark" type="button" data-copy><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9z"/></svg><div><b>Email</b><small data-label>olamalova5@gmail.com · click to copy</small></div></button>
+      <a href="https://olhacv.figma.site/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM9 12v1.5h8V12H9zm0 3.5V17h8v-1.5H9z"/></svg><div><b>Read CV</b><small>Experience, in one page</small></div></a>
+      <a href="https://www.linkedin.com/in/olhamalova/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3V3zm4 7v8h2.5v-8H7zm1.25-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11 10v8h2.5v-4.3c0-1.2.6-1.8 1.5-1.8s1.3.6 1.3 1.8V18H19v-4.8c0-2.4-1.3-3.4-3-3.4-1.2 0-2 .5-2.5 1.2V10H11z"/></svg><div><b>LinkedIn</b><small>Say hi there</small></div></a>
+      <a href="https://t.me/maolyama" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.7 10.8c-1 .4-1 1.6.1 1.9l4.6 1.4 1.8 5.6c.3.9 1.4 1.1 2 .4l2.6-2.6 4.6 3.4c.8.6 2 .1 2.2-.9L23 4.9c.2-1-.7-1.8-1.5-1.4zM9.5 14.2l8.6-7.6-6.9 8.9-.3 3-1.4-4.3z"/></svg><div><b>Telegram</b><small>@maolyama · fastest way to reach me</small></div></a>
+    </div>
+  </main>
+
+  <footer>
+    <span>Olha Malova © 2026</span>
+    <span class="now" id="now">
+      <span class="sky" aria-hidden="true">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </span>
+      <span><b id="riga-time">--:--</b> in Riga<span class="status" id="riga-status"></span></span>
+    </span>
+  </footer>
+  <script>
+    // Local time in Riga with a sun or moon and a small status, updated every 10 seconds
+    (function tick() {
+      const now = new Date();
+      const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', minute: '2-digit' }).format(now);
+      const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', hourCycle: 'h23' }).format(now);
+      const status =
+        h < 7  ? 'probably asleep' :
+        h < 10 ? 'first coffee' :
+        h < 19 ? 'probably designing' :
+        h < 23 ? 'packing Moody orders' : 'probably asleep';
+      document.getElementById('riga-time').textContent = t;
+      document.getElementById('riga-status').textContent = status;
+      document.getElementById('now').classList.toggle('night', h < 7 || h >= 19);
+      setTimeout(tick, 10000);
+    })();
+  </script>
+</div>
+<script>
+/* Email tile copies the address and says so for a moment */
+const EMAIL = 'olamalova5@gmail.com';
+document.querySelector('[data-copy]').addEventListener('click', (e) => {
+  navigator.clipboard?.writeText(EMAIL);
+  const l = e.currentTarget.querySelector('[data-label]');
+  l.textContent = 'Copied!';
+  setTimeout(() => l.textContent = EMAIL + ' · click to copy', 1600);
+});
+</script>
+</body>
+</html>

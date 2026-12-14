@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olha Malova: Product Designer</title>
+<meta name="description" content="Product Designer at Glow, a product design agency for SaaS and AI startups. Based in Riga, Latvia.">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="css/site.css?v=16">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="logo" href="index.html">Olha Malova</a>
+    <nav>
+      <a href="https://olhacv.figma.site/" target="_blank" rel="noopener">Read CV</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="fade hero-title"><span class="hi hand">Hi, I&apos;m</span> <span class="sig hand">Olha Malova</span></h1>
+      <div class="intro fade" style="--d:.1s">
+        <p>Product designer at Glow, a design agency for SaaS and AI startups. Before that, design studio For. I like messy products, real users and the moment a complex thing finally feels simple.</p>
+        <p>That's the serious part. For the fun part, I built my own brand.</p>
+        <p>Say hi at <a href="mailto:olamalova5@gmail.com">olamalova5@gmail.com</a></p>
+      </div>
+      <div class="photos fade" style="--d:.2s">
+        <div class="photo"><img src="assets/img/photo-1.jpg" alt="My dog in a room with paintings"><span class="cap">my co-worker</span></div>
+        <div class="photo"><img src="assets/img/photo-2.jpg" alt="Sea view from a terrace"><span class="cap">I collect views</span></div>
+        <div class="photo"><img src="assets/img/photo-3.jpg" alt="Palm trees on a beach"><span class="cap">where I recharge</span></div>
+        <div class="photo"><img src="assets/img/photo-4.jpg" alt="Olha on a bridge by a canal"><span class="cap">hi, it's me</span></div>
+      </div>
+    </section>
+
+    <section class="work">
+      <h2 class="section-title">Selected work</h2>
+      <div class="grid">
+        <a class="card" href="bookme/index.html">
+          <div class="cover"><img src="bookme/img/poster-home-hero.jpg" alt="Bookme landing page" loading="lazy"></div>
+          <h3>Bookme</h3>
+          <p>Booking pages for solo pros. Landing page and customizer, designed in code.</p>
+        </a>
+        <a class="card" href="namesilo/index.html">
+          <div class="cover"><img src="assets/img/namesilo.jpg?v=2" alt="NameSilo dashboard" loading="lazy"></div>
+          <h3>NameSilo</h3>
+          <p>Domain registrar. Usability testing of the new Domain Manager.</p>
+        </a>
+        <a class="card" href="linkao/index.html">
+          <div class="cover"><img src="assets/img/linkao.jpg" alt="Linkao website" loading="lazy"></div>
+          <h3>Linkao</h3>
+          <p>Umbrella company for IT freelancers. Website and design system, 0 → 1.</p>
+        </a>
+        <a class="card" href="dropcall/index.html">
+          <div class="cover"><img src="assets/img/dropcall.jpg?v=2" alt="Dropcall app" loading="lazy"></div>
+          <h3>Dropcall</h3>
+          <p>AI assistant that makes phone calls for you. iOS app, 0 → 1.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="brand-sec" id="moody">
+      <h2 class="section-title">Also, I run a brand</h2>
+      <div class="brand-split">
+        <a class="card has-note" href="https://moodyeurope.com/" target="_blank" rel="noopener">
+          <div class="cover"><img src="assets/img/moody/m3.jpg" alt="Moody product on a red background" loading="lazy"></div>
+          <span class="note hand">it's tasteful, I promise</span>
+        </a>
+        <div class="brand-text">
+          <div class="brand-line"><img src="assets/img/moody.png" alt="Moody logo"><h3>Moody</h3></div>
+          <p>My own intimate care brand, selling across the EU. <span class="muted">Yes, that kind of shop. The fancy kind.</span></p>
+          <p>Brand, Shopify store, content: all mine, and I run it.</p>
+          <a class="pill" href="https://moodyeurope.com/" target="_blank" rel="noopener">moodyeurope.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Olha Malova © 2026</span>
+    <span class="now" id="now">
+      <span class="sky" aria-hidden="true">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </span>
+      <span><b id="riga-time">--:--</b> in Riga<span class="status" id="riga-status"></span></span>
+    </span>
+  </footer>
+  <script>
+    // Local time in Riga with a sun or moon and a small status, updated every 10 seconds
+    (function tick() {
+      const now = new Date();
+      const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', minute: '2-digit' }).format(now);
+      const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', hourCycle: 'h23' }).format(now);
+      const status =
+        h < 7  ? 'probably asleep' :
+        h < 10 ? 'first coffee' :
+        h < 19 ? 'probably designing' :
+        h < 23 ? 'packing Moody orders' : 'probably asleep';
+      document.getElementById('riga-time').textContent = t;
+      document.getElementById('riga-status').textContent = status;
+      document.getElementById('now').classList.toggle('night', h < 7 || h >= 19);
+      setTimeout(tick, 10000);
+    })();
+  </script>
+</div>
+</body>
+</html>

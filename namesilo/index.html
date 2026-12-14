@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NameSilo: validating the Domain Manager</title>
+<meta name="description" content="NameSilo case: usability testing of the redesigned Domain Manager with 22 users, and the fixes that came out of it.">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../css/site.css?v=7">
+<link rel="stylesheet" href="../css/case.css?v=43">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="../index.html">Olha Malova</a>
+    <nav>
+      <a href="https://olhacv.figma.site/" target="_blank" rel="noopener">Read CV</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="case ns">
+  <div class="case-head fade">
+    <p class="meta">2026 · Product designer · Usability testing · <a href="https://www.namesilo.com/en" target="_blank" rel="noopener">namesilo.com</a></p>
+    <h1>NameSilo<span>Usability testing before launch</span></h1>
+  </div>
+
+  <div class="panel bare case-hero fade" style="--d:.1s"><img src="img/hero.jpg?v=3" alt="NameSilo home page on a desktop monitor"><span class="hero-note hand" aria-hidden="true">does it work?</span></div>
+
+  <section>
+    <h2>Long story short:</h2>
+    <div class="lead">
+      <p>NameSilo is a live domain registrar, and its Domain Manager was being redesigned. My job was to check that the redesign works for real users before launch, and to turn every finding into a fix.</p>
+      <p>I audited the team's design, built testing prototypes, ran usability tests with 22 users across four core flows, and presented the results to the client. The changes are agreed and shipping.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research that keeps up. <span>Prototypes in Claude Code.</span></h2>
+    <p class="statement">If you wait for finished mockups, <em>research is always one step behind development.</em> So I built the testing prototypes myself, <em>from scratch, with Claude Code.</em></p>
+    <div class="statement-notes">
+      <p>The product was in active development, so test insights could feed straight back into the design.</p>
+      <p>I could test exactly what mattered right now, not whatever happened to be drawn already.</p>
+      <p>Real registrar, real users. The redesign had to work for actual people, not personas.</p>
+    </div>
+    <div class="lblock after-notes">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/dashboard.jpg?v=3" alt="Redesigned NameSilo dashboard" loading="lazy"></div></div>
+      <p><b>The redesigned dashboard.</b> The starting point: the team's new design. Everything below tests whether it holds up.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How we tested. <span>Numbers and conversations.</span></h2>
+    <div class="funnel f3">
+      <div><small>Task-based testing in Useberry</small><p>22 users</p></div>
+      <div><small>Completion and usability metrics</small><p>4 core flows</p></div>
+      <div class="hot"><small>Qualitative sessions</small><p>Users, founders, engineers</p></div>
+    </div>
+    <h3 class="sub-h">Who uses NameSilo</h3>
+    <div class="trio">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18v2H3v-2zm2-2V10h3v8H5zm5 0V4h3v14h-3zm5 0v-6h3v6h-3z"/></svg><b>Domain investors</b><span>Large portfolios. They depend on low prices, aftermarket tools and fast bulk actions.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm8 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM8 12c4 0 7 2 7 5v3H1v-3c0-3 3-5 7-5zm8 0c3.3 0 7 1.6 7 4.5V20h-6v-3c0-1.9-.8-3.6-2.2-4.8.4-.1.8-.2 1.2-.2z"/></svg><b>Resellers</b><span>Manage domains for clients. They rely on stable APIs, speed and predictable workflows.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1 5a3 3 0 0 1-2 2.83V20H5v-8.17A3 3 0 0 1 3 9l1-5zm6 10v6h4v-6h-4z"/></svg><b>Small businesses</b><span>A few domains next to hosting and email. They visit rarely and need it simple.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Flow 1. <span>Turn on auto-renew for all domains.</span></h2>
+    <div class="lead"><p>Select ten domains, enable auto-renewal. Simple enough to be underestimated, and tasks like this are exactly the ones that break.</p></div>
+    <div class="lblock">
+      <div class="panel bare"><video src="video/flow1-test.mp4" muted loop playsinline aria-label="Recording of a test session in the domain list"></video></div>
+      <p><b>A test session.</b> We checked whether people find bulk auto-renew, notice "Select all" versus one by one, and understand the "⋮" menu.</p>
+    </div>
+    <div class="rounds">
+      <div><small>Found "Select all → Auto-renew"</small><h3>6–21 seconds</h3></div>
+      <div><small>Checked domains one by one</small><h3>70–274 seconds</h3></div>
+    </div>
+    <div class="lead"><p>The key signal of the whole test. For half of the users the fast path may as well not have existed. They solved the same task ten times slower and were sure they were doing it right.</p></div>
+    <ul class="bets">
+      <li><b>Hidden actions.</b> Some actions sit behind the "⋮" menu: users pick a domain first, then hunt for what to do with it.</li>
+      <li><b>No hint that bulk actions exist.</b> The auto-renew button appears only after selection. To discover it, you first have to do the thing that leads to it.</li>
+      <li><b>Clicks land on the name.</b> Heatmaps showed clicks on domain names, not checkboxes. The name looks like the most important thing in the row.</li>
+    </ul>
+    <h3 class="sub-h">What we changed</h3>
+    <div class="lblock">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/manager.jpg?v=3" alt="Domain Manager with clickable names and a Website column" loading="lazy"></div></div>
+      <p><b>Names are links now.</b> Clicking a domain name opens its settings. A Website column gives one-click access to each site.</p>
+    </div>
+    <div class="lblock">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/autorenew.jpg?v=3" alt="Enable auto-renew confirmation" loading="lazy"></div></div>
+      <p><b>Auto-renew is the main action.</b> Once domains are selected, Auto-renew is the most visible button. A light first-time tooltip tour is planned for the next iteration.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Flow 2. <span>Connect a hosting plan to your domain.</span></h2>
+    <div class="lead"><p>The most critical finding of the study. Users didn't fail because the product is complex. They failed because nothing told them where to start.</p></div>
+    <div class="funnel f3">
+      <div><small>Gave up entirely</small><p>5 of 22</p></div>
+      <div><small>Negative sentiment</small><p>36%</p></div>
+      <div class="hot"><small>Drop-off, highest of all tasks</small><p>23%</p></div>
+    </div>
+    <div class="lblock">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/hosting-before.jpg?v=3" alt="Hosting page before: four equal buttons" loading="lazy"></div></div>
+      <p><b>Before: four equal buttons.</b> Manage, Upgrade, Renew and Connect at the same visual weight. When everything looks equally important, nothing is.</p>
+    </div>
+    <ul class="bets">
+      <li><b>The one-service rule was invisible.</b> 50% didn't know only one hosting service can be active at a time. They never knew the rule existed.</li>
+      <li><b>Status labels went unnoticed.</b> 32% never saw "Connected / Not connected", the one thing that told them where they stood.</li>
+    </ul>
+    <div class="lblock">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/hosting-after.jpg?v=3" alt="Hosting page after: status banner and one primary Connect" loading="lazy"></div></div>
+      <p><b>After: one place to start.</b> Connect is the primary button, the rest are secondary. A banner explains the one-service rule. Status labels are bigger and higher contrast.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Flow 3. <span>Create a DNS template.</span></h2>
+    <div class="lead"><p>Save DNS settings as a template with A, AAAA and MX records. On paper the most successful task of the study. In reality, the most misleading.</p></div>
+    <div class="lblock">
+      <div class="panel bare"><video src="video/flow3-test.mp4" muted loop playsinline aria-label="Recording of a test session on the DNS page"></video></div>
+      <p><b>A test session.</b> People looked for the template at the account level, then got stuck between two equal buttons.</p>
+    </div>
+    <ul class="bets">
+      <li><b>Wrong place for the entry point.</b> Templates lived inside one domain's DNS page, but a template is for any domain. One user: "What if I don't own any yet?"</li>
+      <li><b>Two buttons, one click.</b> "Create template" and "Add record" sat side by side at equal weight. Heatmaps showed clicks on both.</li>
+      <li><b>The side menu hid its own entry point.</b> Users had to click a domain name before they could reach DNS settings.</li>
+      <li><b>Eyes followed the list, not the action.</b> Eye tracking showed people scanning existing templates and missing the create button.</li>
+    </ul>
+    <h3 class="sub-h">What we changed</h3>
+    <div class="lblock">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/dns.jpg?v=3" alt="DNS records page with the custom template block" loading="lazy"></div></div>
+      <p><b>Templates separated from records.</b> "Create template" moved away from "Add record" and got its own block, so the two stop competing. Next step: templates at the account level.</p>
+    </div>
+    <div class="lblock">
+      <div class="panel flush"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url"><svg viewBox="0 0 12 12"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2" fill="currentColor"/><path d="M4 5.5V4a2 2 0 0 1 4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><b>namesilo.com</b></span></div><img src="img/dns-template.jpg?v=3" alt="Create custom template dialog" loading="lazy"></div></div>
+      <p><b>Create from what you already have.</b> The dialog starts from the domain's existing records, so a template is a few checkboxes, not a form from scratch.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Measure. <span>How we'll know it worked.</span></h2>
+    <div class="lead"><p>The project is still in development, so there are no "after" numbers yet. The changes are agreed and shipping, and I know what I'll be watching:</p></div>
+    <ul class="bets">
+      <li>Task success rate and completion time against today's baseline.</li>
+      <li>Sentiment scores per flow.</li>
+      <li>Heatmaps, to confirm clicks land where we expect.</li>
+    </ul>
+    <div class="lead"><p>I tested four flows and show three here. The patterns held across all four. Happy to walk through the rest.</p></div>
+  </section>
+  </main>
+
+  <footer>
+    <span>Olha Malova © 2026</span>
+    <span class="now" id="now">
+      <span class="sky" aria-hidden="true">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><g stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </span>
+      <span><b id="riga-time">--:--</b> in Riga<span class="status" id="riga-status"></span></span>
+    </span>
+  </footer>
+  <script>
+    // Local time in Riga with a sun or moon and a small status, updated every 10 seconds
+    (function tick() {
+      const now = new Date();
+      const t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', minute: '2-digit' }).format(now);
+      const h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Riga', hour: '2-digit', hourCycle: 'h23' }).format(now);
+      const status =
+        h < 7  ? 'probably asleep' :
+        h < 10 ? 'first coffee' :
+        h < 19 ? 'probably designing' :
+        h < 23 ? 'packing Moody orders' : 'probably asleep';
+      document.getElementById('riga-time').textContent = t;
+      document.getElementById('riga-status').textContent = status;
+      document.getElementById('now').classList.toggle('night', h < 7 || h >= 19);
+      setTimeout(tick, 10000);
+    })();
+  </script>
+</div>
+<script>
+/* Videos play only while on screen */
+const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.25 });
+document.querySelectorAll('video').forEach((v) => io.observe(v));
+</script>
+</body>
+</html>
